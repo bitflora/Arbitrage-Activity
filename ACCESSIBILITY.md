@@ -1,9 +1,9 @@
 # Accessibility Conformance Report
 
 **Product:** Arbitrage Lab (Friedman Economic Games, Proposal 15), West Texas A&M University, Paul and Virginia Engler College of Business
-**Version:** Revised trading lab, commit `32530a0` (the published page matched this commit when tested)
+**Version:** Revised trading lab, commit `32530a0` (the published page matched this commit when tested); the 2.5.3 fix was rechecked at `e2e36ba`
 **Report date:** 2026-12-17
-**Assessment:** The activity meets every WCAG 2.2 and WCAG 2.1 Level A and AA criterion tested except one. **2.5.3 Label in Name (Level A) is not supported**: the "Use route" buttons in the route explorer have accessible names that leave out their visible label. Until that is fixed, the activity does not conform at Level A or AA. The assessment covers the whole page, including every optional panel. It does not cover the course platform or external hosting.
+**Assessment:** The activity meets every WCAG 2.2 and WCAG 2.1 Level A and AA criterion tested. The one failure found, **2.5.3 Label in Name (Level A)** on the route explorer's "Use route" buttons, was fixed in PR #6. The assessment covers the whole page, including every optional panel. It does not cover the course platform or external hosting.
 
 ## Methods and limits
 
@@ -42,7 +42,7 @@ Related criteria share a row when the evidence applies to all of them. Supports 
 | 2.4.5 | Multiple Ways | AA | Not Applicable | A single page; the in-page section navigation is an extra aid. |
 | 2.4.6–2.4.7 | Headings, labels and focus | AA | Supports | Descriptive headings and labels. Every focusable element shows a 3-pixel maroon outline. |
 | 2.5.1–2.5.2 | Gestures and cancellation | A | Supports | Single-pointer clicks only, activated on release by native controls. |
-| 2.5.3 | Label in Name | A | **Does Not Support** | Each "Use route" button in the route explorer has `aria-label` set to "Use" followed by the route (for example "Use Grain → Tea → Cloth → Grain"), so its accessible name does not contain the visible words "Use route". A speech-input user who says "click Use route" will not reach it. Every other control's accessible name contains its visible label. Fix: start the `aria-label` with the visible text, for example "Use route Grain → Tea → Cloth → Grain" (`js/app.js`, `renderExplorer`). |
+| 2.5.3 | Label in Name | A | Supports | Each "Use route" button in the route explorer has an `aria-label` that starts with its visible text, followed by the route (for example "Use route Grain → Tea → Cloth → Grain"), so a speech-input user who says "click Use route" reaches it. Fixed in PR #6 (the label previously began "Use" alone); `tests/dom-tests.cjs` checks it. Every other control's accessible name contains its visible label. |
 | 2.5.4 | Motion Actuation | A | Not Applicable | No device motion commands. |
 | 3.1.1 | Page language | A | Supports | Root language is English. |
 | 3.1.2 | Language of parts | AA | Not Applicable | English throughout. |
@@ -68,7 +68,7 @@ Related criteria share a row when the evidence applies to all of them. Supports 
 
 ## ADA Title II
 
-The U.S. Department of Justice's April 2024 Title II rule adopts WCAG 2.1 Level AA as the technical standard for state and local government web content. This activity does not yet meet that standard because of the 2.5.3 failure above; it meets every other criterion tested.
+The U.S. Department of Justice's April 2024 Title II rule adopts WCAG 2.1 Level AA as the technical standard for state and local government web content. This activity meets every criterion of that standard tested.
 
 ## Measured contrast
 
